@@ -1,0 +1,240 @@
+/* DealCheck — Black Friday 2026, in the Apple Human Interface Guidelines idiom.
+   System fonts only, no network loads. One accent (blue) means "interactive";
+   red means "discount"; green means "good verdict". Glass lives only on the
+   floating header (the functional layer), never on content cards. */
+
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  /* iOS system colors, light appearance */
+  --bg: #f2f2f7;            /* systemGroupedBackground */
+  --card: #ffffff;          /* secondarySystemGroupedBackground */
+  --label: #000000;
+  --lede: #1d1d1f;
+  --muted: #6e6e73;         /* secondary label */
+  --muted2: #8e8e93;        /* tertiary label */
+  --sep: #e5e5ea;           /* hairline separator */
+  --field: #e8e8ed;         /* search / select fill */
+  --field-hover: #dedee4;
+  --blue: #0071e3;          /* Apple web accent */
+  --blue-hover: #0077ed;
+  --blue-text: #0057b8;     /* blue text on a blue tint, 4.5:1+ */
+  --blue-tint: #e2eefb;
+  --red: #d70015;           /* discount signal */
+  --green-text: #0e7a3d;
+  --green-tint: #dff2e5;
+  --grey-tint: #ededf0;
+  --grey-tint-text: #5a5a5e;
+  --header-bg: rgba(255, 255, 255, 0.72);
+  --header-line: rgba(0, 0, 0, 0.08);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+  --ring: rgba(0, 113, 227, 0.4);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --label: #ffffff;
+    --lede: #f5f5f7;
+    --muted: #aeaeb2;
+    --muted2: #8e8e93;
+    --sep: #38383a;
+    --field: #2c2c2e;
+    --field-hover: #3a3a3c;
+    --blue: #0a84ff;
+    --blue-hover: #3395ff;
+    --blue-text: #64b5ff;
+    --blue-tint: #1d3350;
+    --red: #ff453a;
+    --green-text: #30d158;
+    --green-tint: #1e3a28;
+    --grey-tint: #2c2c2e;
+    --grey-tint-text: #aeaeb2;
+    --header-bg: rgba(28, 28, 30, 0.72);
+    --header-line: rgba(255, 255, 255, 0.12);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --ring: rgba(10, 132, 255, 0.5);
+  }
+  /* One neutral tile in dark mode instead of twelve pastels. */
+  .cat-icon { background: #2c2c2e !important; color: #fff !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-head { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card); }
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--label);
+  font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+
+/* Header — Liquid Glass, regular variant: the only glass surface. */
+.site-head {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom: 1px solid var(--header-line);
+}
+.site-head .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+.brand { color: var(--label); text-decoration: none; font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
+.brand-mark {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+  background: var(--blue); color: #fff; font-size: 16px; font-weight: 700; margin-right: 7px; vertical-align: -5px;
+}
+.tagline { margin: 0 0 0 auto; color: var(--muted); font-size: 13px; }
+
+/* Hero — Large Title, then a grouped stat card. */
+.hero { padding: 20px 0 0; }
+.hero h1 { margin: 0 0 6px; font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.8px; }
+.lede { margin: 0; font-size: 17px; color: var(--lede); max-width: 720px; }
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--card); border-radius: 20px; box-shadow: var(--shadow);
+  margin: 16px 0 0; padding: 10px 8px;
+}
+.stats > div { text-align: center; padding: 2px 8px; }
+.stats > div + div { border-left: 1px solid var(--sep); }
+.stats strong { display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+.stats span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Filters — one white grouped card. */
+.filters { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 18px; margin: 16px 0 12px; }
+.search-row { margin: 0 0 12px; }
+.search-row input {
+  display: block; width: 100%; padding: 11px 12px 11px 36px; font: inherit; font-size: 17px;
+  border: none; border-radius: 10px; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%238e8e93' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='M10.6 10.6L14 14'/%3E%3C/svg%3E") no-repeat 12px center;
+  color: var(--label);
+}
+.search-row input::placeholder { color: var(--muted2); }
+.search-row input:focus { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.chips { margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font: inherit; font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  border: none; background: var(--field); color: var(--label);
+}
+.chip span { color: var(--muted); font-weight: 600; }
+.chip:hover { background: var(--field-hover); }
+.chip.active { background: var(--blue); color: #fff; }
+.chip.active span { color: rgba(255, 255, 255, 0.75); }
+.selects { margin: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+.selects label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.selects select {
+  font: inherit; font-size: 15px; margin-left: 6px; padding: 8px 10px;
+  border: none; border-radius: 10px; background: var(--field); color: var(--label);
+}
+.selects select:focus { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.count-line { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.empty { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 28px; text-align: center; color: var(--muted); }
+
+/* Deal grid — inset grouped cards, opaque white, soft shadow. */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card {
+  background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 16px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.card-top { display: flex; align-items: center; gap: 8px; }
+.cat-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--field); color: var(--label); flex: none; }
+.cat-icon.big { width: 56px; height: 56px; border-radius: 14px; }
+.cat-icon.big svg { width: 32px; height: 32px; }
+/* Per-category tints, iOS Settings-icon style. */
+.cat-audio { background: #fce8e9; color: #d70015; }
+.cat-cameras { background: #e9e6f9; color: #5e5ce6; }
+.cat-fashion { background: #fce8f3; color: #c2185b; }
+.cat-gaming { background: #e4f0fe; color: #0071e3; }
+.cat-home { background: #fff3d6; color: #9a6700; }
+.cat-kitchen { background: #ffe9d6; color: #c93400; }
+.cat-laptops { background: #e8edf3; color: #475569; }
+.cat-pc-storage { background: #dff2e5; color: #0e7a3d; }
+.cat-smart-home { background: #dff3f1; color: #007a6e; }
+.cat-tvs { background: #ede9fe; color: #6d28d9; }
+.cat-toys { background: #fef3c7; color: #b45309; }
+.cat-wearables { background: #dff5f9; color: #0891b2; }
+.cat-name { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.pct {
+  margin-left: auto; background: var(--red); color: #fff; font-weight: 800; font-size: 15px;
+  padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+}
+.pct.big { font-size: 22px; padding: 6px 12px; }
+.card h3 { margin: 2px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: -0.2px; }
+.card h3 a { color: var(--label); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.note { margin: 0; font-size: 14px; color: var(--muted); }
+.store { margin: 0; font-size: 15px; color: var(--muted); }
+.store strong { color: var(--label); }
+.prices { margin: 2px 0 0; font-size: 15px; }
+.prices .now { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+.prices s { color: var(--muted); }
+.prices .save { color: var(--green-text); font-weight: 600; }
+.verdict-line { margin: 0; font-size: 13px; color: var(--muted); }
+.verdict {
+  display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.05em;
+  padding: 3px 9px; border-radius: 999px; white-space: nowrap; vertical-align: 1px;
+}
+.verdict-new-low { background: var(--green-tint); color: var(--green-text); }
+.verdict-strong { background: var(--blue-tint); color: var(--blue-text); }
+.verdict-routine { background: var(--grey-tint); color: var(--grey-tint-text); }
+.evidence { font-size: 13px; }
+.checked { margin: auto 0 0; padding-top: 10px; font-size: 12px; color: var(--muted2); border-top: 1px solid var(--sep); }
+.actions { margin: 0; display: flex; gap: 14px; align-items: center; }
+/* One prominent button per view, blue pill. */
+.store-link {
+  display: inline-block; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600;
+  padding: 10px 16px; border-radius: 999px; font-size: 15px;
+}
+.store-link:hover { background: var(--blue-hover); }
+.store-link.big { font-size: 17px; padding: 13px 20px; }
+.details { font-size: 15px; }
+
+/* How-to-read box */
+.how { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 20px 24px; margin: 28px 0 8px; }
+.how h2 { margin: 0 0 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.4px; }
+.how ul { margin: 0 0 10px; padding-left: 20px; }
+.how li { margin: 8px 0; font-size: 15px; }
+.how p { margin: 0; font-size: 15px; color: var(--muted); }
+
+/* Detail page */
+.back { margin: 20px 0 0; font-size: 15px; }
+.detail { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 24px; margin: 14px 0 28px; }
+.detail-top { display: flex; gap: 14px; align-items: flex-start; }
+.detail-top h1 { margin: 4px 0 6px; font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px; }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 28px; margin: 20px 0; }
+.facts > div { border-top: 1px solid var(--sep); padding-top: 10px; }
+.facts dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 2px; }
+.facts dd { margin: 0; font-size: 17px; }
+.facts .now.big { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; }
+.compare { background: var(--bg); border-radius: 14px; padding: 16px 18px; margin: 0 0 18px; }
+.compare h2 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+.compare p { margin: 0; font-size: 15px; }
+.fine { font-size: 13px; color: var(--muted); }
+
+/* Footer */
+.site-foot { border-top: 1px solid var(--sep); margin-top: 32px; padding: 20px 0 36px; color: var(--muted); font-size: 13px; }
+
+/* Phone */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 28px; }
+  .hero { padding-top: 20px; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 12px 0; }
+  .stats > div:nth-child(odd) { border-left: none; }
+  .facts { grid-template-columns: 1fr; }
+  .site-head .wrap { padding-top: 10px; padding-bottom: 10px; }
+  .tagline { margin-left: 0; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .chip { flex: none; }
+  .selects { flex-direction: column; gap: 8px; }
+  .selects select { width: 100%; margin-left: 0; margin-top: 4px; }
+  .detail { padding: 18px; }
+  .detail-top h1 { font-size: 24px; }
+}

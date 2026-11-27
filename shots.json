@@ -1,0 +1,6 @@
+[
+  { "file": "1-list.jpg", "path": "#/", "viewport": { "width": 1280, "height": 900 } },
+  { "file": "2-deal.jpg", "path": "#/deal/airpods-pro-3", "viewport": { "width": 1280, "height": 900 } },
+  { "file": "3-phone.jpg", "path": "#/deal/airpods-pro-3", "viewport": { "width": 390, "height": 844 } },
+  { "file": "4-filtered.jpg", "path": "#/", "viewport": { "width": 1280, "height": 900 }, "filter": { "mindisc": "50", "sort": "discount" } }
+]
